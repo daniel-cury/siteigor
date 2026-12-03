@@ -329,6 +329,7 @@ blockquote {
 .cta h2 { max-width: 40rem; margin-inline: auto; }
 .cta-sub { margin-top: 1.2rem; color: rgba(246,241,233,.75); }
 .cta-actions { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-hours { margin-top: 2rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(246,241,233,.85); }
 .cta-mail { margin-top: 1.8rem; font-size: .9rem; color: rgba(246,241,233,.7); }
 .cta-mail a:hover { color: var(--bg); }
 
