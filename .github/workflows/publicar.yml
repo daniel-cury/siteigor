@@ -1,0 +1,52 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Conferir conteudo.js
+        run: node scripts/validar.mjs
+
+      - name: Preparar arquivos e otimizar fotos
+        run: |
+          mkdir -p _site
+          cp -r index.html styles.css script.js conteudo.js assets .nojekyll _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          shopt -s nullglob nocaseglob
+          fotos=(_site/assets/fotos/*.jpg _site/assets/fotos/*.jpeg _site/assets/fotos/*.png _site/assets/fotos/*.webp)
+          if [ ${#fotos[@]} -gt 0 ]; then
+            sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+            # gira conforme o celular, limita a 1600px e comprime (o original fica intacto no repositório)
+            mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "${fotos[@]}"
+            du -sh _site/assets/fotos
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
