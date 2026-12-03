@@ -271,7 +271,9 @@ blockquote {
 .rating-num .stars { font-size: 1.1rem; margin-left: .3rem; }
 .rating-sub { font-size: .78rem; color: var(--muted); letter-spacing: .05em; }
 
-.reviews-carousel { position: relative; margin-bottom: 2.5rem; }
+.reviews-carousel { position: relative; margin-top: 3.5rem; }
+.reviews-label { margin-bottom: 1.8rem; }
+.reviews-carousel .car-btn { top: calc(50% + 1.6rem); }
 .reviews-track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3rem) / 3);
   gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
