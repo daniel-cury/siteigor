@@ -337,6 +337,8 @@ blockquote {
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; font-size: .9rem; color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .site-footer .brand { font-size: 1.2rem; color: var(--ink); }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a:hover { color: var(--ink); }
 .footer-note { text-align: center; margin-top: 1.5rem; font-size: .78rem; }
 
 /* ---------- WhatsApp flutuante ---------- */
