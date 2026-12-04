@@ -11,7 +11,8 @@ Dá para fazer tudo **pelo navegador ou pelo celular**, direto no GitHub, sem in
 
 ### 📸 "Quero uma foto nova"
 1. No GitHub, abra a pasta `assets/fotos` → **Add file → Upload files** → arraste a foto → **Commit changes**.
-   (Pode ser a foto original do celular; o site reduz o tamanho sozinho. Só não use HEIC do iPhone — mande em JPG; foto recebida pelo WhatsApp já vem em JPG.)
+   **Antes, mande a foto para si mesmo pelo WhatsApp e use a que chegou.** O WhatsApp remove a localização GPS que o celular grava na foto (que pode revelar onde ela foi tirada) e já entrega em JPG. Se uma foto com localização for enviada, a publicação é bloqueada e o GitHub avisa qual arquivo apagar.
+   O site reduz o tamanho das fotos sozinho. Fotos HEIC do iPhone não funcionam.
 2. Abra `conteudo.js` → ícone do lápis ✏️ → na parte **FOTOS**, adicione uma linha na galeria:
    ```js
    { arquivo: "nome-da-foto.jpg", legenda: "" },
@@ -42,6 +43,13 @@ Em `conteudo.js`, partes **HORÁRIOS** e **CONTATO**.
 - Toda alteração salva (commit) na branch `main` é publicada sozinha em 1–2 minutos.
 - Antes de publicar, o GitHub **confere o `conteudo.js`**. Se houver erro de digitação (aspa ou vírgula faltando), a publicação para, a aba **Actions** mostra ❌ com a linha do problema e **o site no ar continua com a versão anterior** — nada quebra.
 - Para conferir no computador: `node scripts/validar.mjs`
+
+## Privacidade — regras de ouro
+- **Só entra no repositório o que pode aparecer no site.** O histórico do git é público e permanente: apagar um arquivo depois não o remove do histórico.
+- Nunca colocar aqui: CPF, endereço residencial, chave PIX, dados de clientes ou qualquer informação da anamnese.
+- Foto com cliente só com **autorização de imagem por escrito** (mensagem de WhatsApp serve).
+- Comentários: usar só a inicial do sobrenome e remover na hora se a pessoa pedir.
+- Verificação em duas etapas ativa no GitHub e no Registro.br.
 
 ## Domínio próprio
 1. Crie um arquivo `CNAME` na raiz com o domínio (ex.: `igorventurinishiatsu.com.br`).

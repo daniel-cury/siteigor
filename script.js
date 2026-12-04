@@ -45,7 +45,7 @@ const $all = (sel) => document.querySelectorAll(sel);
       <span class="price">${esc(s.preco)}</span>
     </li>`).join("");
   const rod = document.getElementById("rodape-servicos");
-  if (rod && servicos.length) rod.textContent = servicos.map((s) => s.nome.replace(/^Massagem /, "")).join(" · ");
+  if (rod && servicos.length) rod.textContent = servicos.map((s) => s.nome.replace(/^Massagem (de )?/i, "")).join(" · ");
 
   // Fotos fixas
   const f = SITE.fotos || {};

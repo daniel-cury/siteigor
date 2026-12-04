@@ -53,9 +53,50 @@ lista(f.galeria, "fotos.galeria").forEach((foto, i) => {
 
 lista(SITE.avaliacoes, "avaliacoes").forEach((r, i) => { texto(r?.nome, `avaliacoes[${i + 1}].nome`); texto(r?.texto, `avaliacoes (${r?.nome || i + 1}).texto`); });
 
+// ---- Privacidade: nenhuma foto pode carregar localização GPS ----
+// Fotos tiradas pelo celular costumam guardar as coordenadas de onde foram feitas
+// (ex.: a casa onde ele atende). Lê o bloco EXIF/TIFF do arquivo, sem dependências.
+function temGPS(buf) {
+  const max = Math.min(buf.length - 8, 512 * 1024);
+  for (let i = 0; i < max; i++) {
+    const le = buf[i] === 0x49 && buf[i + 1] === 0x49 && buf[i + 2] === 0x2a && buf[i + 3] === 0x00; // "II*\0"
+    const be = buf[i] === 0x4d && buf[i + 1] === 0x4d && buf[i + 2] === 0x00 && buf[i + 3] === 0x2a; // "MM\0*"
+    if (!le && !be) continue;
+    const u16 = (o) => (le ? buf.readUInt16LE(o) : buf.readUInt16BE(o));
+    const u32 = (o) => (le ? buf.readUInt32LE(o) : buf.readUInt32BE(o));
+    try {
+      const ifd0 = i + u32(i + 4);
+      const n = u16(ifd0);
+      if (n === 0 || n > 500) continue;
+      for (let k = 0; k < n; k++) {
+        const e = ifd0 + 2 + k * 12;
+        if (u16(e) !== 0x8825) continue; // ponteiro para o bloco GPS
+        const gps = i + u32(e + 8);
+        const m = u16(gps);
+        for (let j = 0; j < m; j++) {
+          const tag = u16(gps + 2 + j * 12);
+          if (tag === 2 || tag === 4) return true; // latitude / longitude
+        }
+      }
+    } catch { /* bloco inválido: continua procurando */ }
+  }
+  return false;
+}
+
+const pastaFotos = path.join(raiz, "assets/fotos");
+for (const arq of fs.existsSync(pastaFotos) ? fs.readdirSync(pastaFotos) : []) {
+  if (!/\.(jpe?g|png|webp|heic|tiff?)$/i.test(arq)) continue;
+  if (temGPS(fs.readFileSync(path.join(pastaFotos, arq)))) {
+    erros.push(
+      `a foto "${arq}" tem LOCALIZAÇÃO GPS gravada (pode revelar onde foi tirada). ` +
+      `Apague-a de assets/fotos, mande a foto para si mesmo pelo WhatsApp (ele remove a localização) e suba de novo.`
+    );
+  }
+}
+
 avisos.forEach((a) => console.log(`⚠️  ${a}`));
 if (erros.length) {
-  console.error("\n❌ Encontrei problemas no conteudo.js:");
+  console.error("\n❌ Encontrei problemas — a publicação foi interrompida:");
   erros.forEach((e) => console.error(`   • ${e}`));
   process.exit(1);
 }
