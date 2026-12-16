@@ -44,6 +44,14 @@ jobs:
             du -sh _site/assets/fotos
           fi
 
+      - name: Evitar que o navegador use versões antigas do CSS/JS
+        run: |
+          v="${GITHUB_SHA::7}"
+          sed -i -e "s|href=\"styles.css\"|href=\"styles.css?v=$v\"|" \
+                 -e "s|src=\"conteudo.js\"|src=\"conteudo.js?v=$v\"|" \
+                 -e "s|src=\"script.js\"|src=\"script.js?v=$v\"|" _site/index.html
+          grep -n "?v=" _site/index.html
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
