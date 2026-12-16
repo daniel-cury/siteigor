@@ -123,6 +123,8 @@ h3 { font-size: 1.9rem; font-weight: 400; }
 .hero-text h1 { margin-top: 1.5rem; }
 .lead { margin-top: 1.8rem; max-width: 34rem; font-size: 1.15rem; color: var(--muted); }
 .hero-actions { margin-top: 2.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.8rem; }
+.hero-actions .link-underline { font-size: .92rem; }
+.hero-actions .link-underline .stars { font-size: 1.1em; }
 
 .hero-visual { position: relative; max-width: 380px; width: 100%; margin-inline: auto; }
 .blob {
