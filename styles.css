@@ -390,6 +390,21 @@ blockquote {
   .track, .blob, .badge-round .ring, .badge-round img { animation: none; }
 }
 
+/* ---------- Janela com imagem (restrições) ---------- */
+.lightbox {
+  margin: auto; padding: 0; border: 0; background: transparent;
+  max-width: min(92vw, 900px); max-height: 92vh; overflow: visible;
+}
+.lightbox::backdrop { background: rgba(36, 51, 43, .72); backdrop-filter: blur(4px); }
+.lightbox img { height: min(88vh, 1100px); width: auto; max-width: 92vw; object-fit: contain; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--card); }
+.lightbox-close {
+  position: absolute; top: -.9rem; right: -.9rem; z-index: 1;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--card); color: var(--ink); font-size: 1.5rem; line-height: 1;
+  box-shadow: 0 6px 16px rgba(36, 51, 43, .3);
+}
+.lightbox-close:hover { background: var(--bg-soft); }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 980px) {
   .nav { display: none; }

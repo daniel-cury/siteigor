@@ -100,3 +100,17 @@ const io = new IntersectionObserver(
   { threshold: 0.12 }
 );
 $all(".reveal").forEach((el) => io.observe(el));
+
+// Janelas com imagem (ex.: restrições): abre ao clicar no link, fecha no X, Esc ou clique fora
+$all("[data-abrir]").forEach((link) => {
+  const dlg = document.getElementById(link.dataset.abrir);
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  const img = dlg.querySelector("img");
+  // Se a imagem ainda não foi enviada, esconde o link para não abrir uma janela vazia
+  const esconder = () => (link.closest("p") || link).remove();
+  if (img && img.complete && img.naturalWidth === 0) esconder();
+  else if (img) img.addEventListener("error", esconder, { once: true });
+  link.addEventListener("click", (e) => { e.preventDefault(); dlg.showModal(); });
+  dlg.querySelector(".lightbox-close")?.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+});

@@ -44,7 +44,7 @@ lista(SITE.servicos, "servicos").forEach((s, i) => {
 
 const f = SITE.fotos || {};
 const existe = (arq) => fs.existsSync(path.join(raiz, "assets/fotos", arq));
-for (const k of ["principal", "retrato", "sessao"]) if (f[k] && !existe(f[k])) avisos.push(`fotos.${k}: "${f[k]}" ainda não está em assets/fotos/ (aparece um espaço reservado)`);
+for (const k of ["principal", "retrato", "sessao", "restricoes"]) if (f[k] && !existe(f[k])) avisos.push(`fotos.${k}: "${f[k]}" ainda não está em assets/fotos/ (aparece um espaço reservado)`);
 lista(f.galeria, "fotos.galeria").forEach((foto, i) => {
   texto(foto?.arquivo, `fotos.galeria[${i + 1}].arquivo`);
   if (foto?.arquivo && !existe(foto.arquivo)) avisos.push(`galeria: "${foto.arquivo}" ainda não está em assets/fotos/`);

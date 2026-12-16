@@ -83,6 +83,7 @@ window.SITE = {
     principal: "hero.jpg",      // topo do site (vertical)
     retrato:   "perfil.jpg",    // seção "Sobre mim"
     sessao:    "sessao-1.jpg",  // seção "Para quem é"
+    restricoes: "restricoes.jpg", // abre ao clicar em "Confira aqui algumas restrições"
     galeria: [                  // quantas quiser; a legenda é opcional
       { arquivo: "galeria-1.jpg", legenda: "" },
       { arquivo: "galeria-2.jpg", legenda: "" },
