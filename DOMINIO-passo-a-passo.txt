@@ -1,0 +1,229 @@
+==========================================================================
+  COMO LIGAR O DOMÍNIO DO REGISTRO.BR AO SITE NO GITHUB
+  Site: daniel-cury.github.io/siteigor  (repositório "siteigor")
+==========================================================================
+
+Em todo este guia, troque  seudominio.com.br  pelo domínio que foi comprado.
+
+
+--------------------------------------------------------------------------
+ONDE PARAMOS (16/12/2026)
+--------------------------------------------------------------------------
+[x] Domínio comprado no Registro.br
+[~] "Modo avançado" do DNS solicitado no Registro.br
+    -> leva até 2 horas para ativar
+[ ] Etapa 1 - Daniel pega o código de verificação no GitHub
+[ ] Etapa 2 - Primo cadastra os 6 registros no Registro.br
+[ ] Etapa 3 - Daniel informa o domínio no GitHub
+[ ] Etapa 4 - Esperar e ligar o HTTPS (cadeado)
+[ ] Avisar o Claude: ele confere o DNS e atualiza o README
+
+Para continuar: comece pela ETAPA 1 (Daniel) e, em seguida,
+o primo faz a ETAPA 2 a partir do passo 2.3.
+
+
+--------------------------------------------------------------------------
+RESUMO: QUEM FAZ O QUÊ
+--------------------------------------------------------------------------
+  Etapa 1 - Pegar o código de verificação ....... DANIEL, no GitHub
+  Etapa 2 - Cadastrar os endereços do site ...... PRIMO, no Registro.br
+  Etapa 3 - Informar o domínio ao site .......... DANIEL, no GitHub
+  Etapa 4 - Esperar e ligar o cadeado (HTTPS) ... DANIEL, no GitHub
+
+Dica: façam a Etapa 1 e a Etapa 2 juntos (por ligação ou lado a lado).
+O Daniel vai precisar passar dois textos para o primo copiar.
+
+
+==========================================================================
+ETAPA 1 - PEGAR O CÓDIGO DE VERIFICAÇÃO  (DANIEL, no GitHub)
+==========================================================================
+Para que serve: prova que o domínio é de vocês e impede que outra pessoa
+use esse domínio no GitHub.
+
+ 1. Entre em  github.com  (logado na sua conta).
+
+ 2. Clique na sua FOTO, no canto superior direito -> "Settings".
+    ATENÇÃO: são as configurações da SUA CONTA, não as do repositório.
+
+ 3. No menu da esquerda, na parte "Code, planning, and automation",
+    clique em "Pages".
+
+ 4. Clique no botão "Add a domain".
+
+ 5. Digite só o domínio, sem www e sem https://
+        seudominio.com.br
+    e clique em "Add domain".
+
+ 6. O GitHub vai mostrar duas informações. Copie as duas e mande
+    para o primo (pelo WhatsApp, por exemplo):
+
+        NOME  -> algo parecido com:  _github-pages-challenge-daniel-cury
+        VALOR -> um código comprido de letras e números
+
+ 7. NÃO FECHE essa tela. Você volta nela na Etapa 3.
+
+
+==========================================================================
+ETAPA 2 - CADASTRAR OS ENDEREÇOS DO SITE  (PRIMO, no Registro.br)
+==========================================================================
+
+2.1  ENTRAR NO PAINEL
+--------------------
+ 1. Abra o site  registro.br
+ 2. Clique em "Acessar", no canto superior direito.
+ 3. Digite o CPF (ou CNPJ) usado na compra e a senha.
+    Se pedir um código de 6 números, pegue no aplicativo autenticador
+    do celular.
+ 4. Vai aparecer a lista de domínios. Clique no domínio comprado.
+
+
+2.2  CONFERIR SE O DNS É DO PRÓPRIO REGISTRO.BR
+-----------------------------------------------
+ 1. Na página do domínio, desça até a parte chamada "DNS".
+ 2. Veja o que está escrito em "Servidores DNS":
+
+    - Se estiver "Utilizar os servidores DNS do Registro.br",
+      ou nomes como  a.auto.dns.br  e  b.auto.dns.br
+          -> ESTÁ CERTO. Pode seguir.
+
+    - Se aparecerem outros nomes (ex.: ns1.hostinger..., cloudflare...)
+          -> PARE. Os registros teriam que ser feitos em outro lugar.
+             Tire um print e mande para o Daniel.
+
+
+2.3  ABRIR A EDIÇÃO DA ZONA  (é aqui que vocês vão continuar)
+------------------------------------------------------------
+ 1. Ainda na parte "DNS", clique em "Configurar zona DNS"
+    (em algumas telas o botão se chama "Editar zona").
+
+ 2. O "Modo avançado" já foi pedido e leva até 2 horas para ativar.
+    - Se ainda aparecer "em andamento" ou "aguardando":
+      espere mais um pouco e volte. Nada vai quebrar.
+    - Quando estiver ativo, vai aparecer uma lista de registros
+      e um botão "Nova entrada" (ou "Adicionar registro").
+
+
+2.4  ADICIONAR OS 6 REGISTROS
+----------------------------
+Clique em "Nova entrada" e cadastre UMA LINHA DE CADA VEZ.
+Copie os valores exatamente como estão aqui.
+
+  ┌────┬─────────┬──────────────────────────┬──────────────────────────┐
+  │ #  │ TIPO    │ NOME                     │ DADOS / VALOR            │
+  ├────┼─────────┼──────────────────────────┼──────────────────────────┤
+  │ 1  │ A       │ (deixe em branco)        │ 185.199.108.153          │
+  │ 2  │ A       │ (deixe em branco)        │ 185.199.109.153          │
+  │ 3  │ A       │ (deixe em branco)        │ 185.199.110.153          │
+  │ 4  │ A       │ (deixe em branco)        │ 185.199.111.153          │
+  │ 5  │ CNAME   │ www                      │ daniel-cury.github.io    │
+  │ 6  │ TXT     │ o NOME que o Daniel      │ o VALOR que o Daniel     │
+  │    │         │ mandou (Etapa 1)         │ mandou (Etapa 1)         │
+  └────┴─────────┴──────────────────────────┴──────────────────────────┘
+
+Passo a passo de UMA linha (exemplo da linha 1):
+  a) Clique em "Nova entrada".
+  b) Em "Tipo", escolha  A
+  c) Em "Nome", NÃO escreva nada (deixe vazio).
+  d) Em "Dados" (ou "Valor"), escreva  185.199.108.153
+  e) Clique em "Adicionar" (ou "OK").
+  Repita para as linhas 2, 3 e 4, mudando só o número do endereço.
+
+Para que serve cada linha:
+  - Linhas 1 a 4: fazem  seudominio.com.br  abrir o site.
+    São os 4 endereços do GitHub. CADASTRE OS QUATRO.
+  - Linha 5: faz  www.seudominio.com.br  também abrir o site.
+  - Linha 6: prova para o GitHub que o domínio é de vocês.
+
+CUIDADOS:
+  * Linha 6: no campo Nome, escreva só a parte do nome ANTES de
+    ".seudominio.com.br". O painel completa o resto sozinho.
+    Exemplo: escreva  _github-pages-challenge-daniel-cury
+             e NÃO     _github-pages-challenge-daniel-cury.seudominio.com.br
+
+  * Se JÁ EXISTIR uma linha do tipo A ou CNAME com nome em branco
+    ou "www" apontando para outro endereço (o Registro.br às vezes
+    cria uma página "em construção"), APAGUE essa linha antiga.
+    Senão o site pode abrir a página errada.
+
+  * NÃO apague linhas do tipo MX, se existirem (são do email).
+
+  * Não precisa colocar ponto no final de "daniel-cury.github.io".
+    Se o painel exigir, pode colocar:  daniel-cury.github.io.
+
+
+2.5  SALVAR
+----------
+ 1. Clique em "Salvar alterações" (ou "Salvar zona").
+ 2. Confira na lista se aparecem as 6 linhas:
+      4 do tipo A, 1 do tipo CNAME (www) e 1 do tipo TXT.
+ 3. Avise o Daniel que terminou.
+
+
+==========================================================================
+ETAPA 3 - INFORMAR O DOMÍNIO AO SITE  (DANIEL, no GitHub)
+==========================================================================
+ 1. Volte na tela da Etapa 1 (foto -> Settings -> Pages) e clique em
+    "Verify" ao lado do domínio.
+    - Se der erro, é normal: espere 10 a 30 minutos e tente de novo.
+
+ 2. Agora vá no REPOSITÓRIO:
+      github.com/daniel-cury/siteigor
+    -> aba "Settings" (dentro do repositório, lá em cima)
+    -> "Pages" no menu da esquerda.
+
+ 3. No campo "Custom domain", digite:
+        seudominio.com.br
+    e clique em "Save".
+
+ 4. Vai aparecer "DNS check in progress". Quando terminar, aparece
+    "DNS check successful" com um sinal verde.
+
+ Observação: como o site é publicado pelo fluxo automático (Actions),
+ NÃO precisa criar arquivo CNAME no repositório. O domínio é
+ configurado só nessa tela.
+
+
+==========================================================================
+ETAPA 4 - ESPERAR E LIGAR O CADEADO (HTTPS)  (DANIEL)
+==========================================================================
+ 1. O DNS demora para se espalhar pela internet:
+    normalmente de alguns minutos a algumas horas (raramente até 24h).
+
+    Para acompanhar:
+      - Abra  dnschecker.org
+      - Digite  seudominio.com.br  e escolha o tipo  A
+      - Quando aparecerem os endereços 185.199.... com sinal verde
+        na maior parte do mundo, está pronto.
+
+ 2. Em  repositório -> Settings -> Pages, marque  "Enforce HTTPS".
+    - Se a opção estiver cinza, o GitHub ainda está gerando o
+      certificado. Espere até 1 hora e volte.
+
+ 3. Teste os dois endereços no navegador e no celular:
+      https://seudominio.com.br
+      https://www.seudominio.com.br
+    Os dois devem abrir o site com o cadeado.
+
+ O endereço antigo (daniel-cury.github.io/siteigor) passa a
+ redirecionar sozinho para o domínio novo.
+
+
+==========================================================================
+SE ALGO DER ERRADO
+==========================================================================
+ * GitHub diz "DNS check unsuccessful"
+     -> Quase sempre é só tempo. Espere e clique em "Check again".
+
+ * O site abre uma página "em construção" do Registro.br
+     -> Sobrou uma linha A antiga. Apague-a (veja a Etapa 2.4).
+
+ * O botão "Configurar zona DNS" não aparece
+     -> Confira a Etapa 2.2 ou tire um print e mostre para o Claude.
+
+ * "Enforce HTTPS" continua cinza depois de horas
+     -> No repositório -> Settings -> Pages, apague o domínio,
+        salve, coloque de novo e salve. Isso força um novo certificado.
+
+ * Ficou alguma dúvida
+     -> Abra o Claude neste projeto e diga qual é o domínio.
+        Ele confere o DNS e diz o que está faltando.
