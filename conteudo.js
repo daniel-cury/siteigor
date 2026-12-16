@@ -25,7 +25,7 @@ window.SITE = {
   /* ---------------- GOOGLE ---------------- */
   google: {
     nota: "5,0",
-    totalAvaliacoes: 18,                       // atualize de vez em quando
+    totalAvaliacoes: 23,                       // atualize de vez em quando
     linkPerfil: "https://www.google.com/maps/place/?q=place_id:ChIJq87jaB1fzpQRYC9q8CH7o6E",
     linkAvaliar: "https://search.google.com/local/writereview?placeid=ChIJq87jaB1fzpQRYC9q8CH7o6E",
     buscaMapa: "Igor Venturini Massoterapia",  // o que a janela do mapa procura
@@ -89,9 +89,9 @@ window.SITE = {
      Copie do Google e cole aqui. Os primeiros aparecem primeiro. */
   avaliacoes: [
     {
-      nome: "Vivianne K.",
-      data: "novembro de 2026",
-      texto: "Foi perfeita, desde o momento em que cheguei fui recebida muito bem com um chá delicioso e um escalda pés pré massagem que fez toda diferença com aroma de ervas foi delicioso. A massagem em si é excelente, o Igor é um super profissional. Aprovadissimo",
+      nome: "Nicolly M.",
+      data: "dezembro de 2026",
+      texto: "Massagem maravilhosa, totalmente respeitosa, dá para escolher a intensidade. Meus ombros estavam completamente tensos e já na primeira sessão senti um grande alívio! Recomendo muito o Igor, super simpático e profissional.",
     },
     {
       nome: "Ana Carolina C.",
