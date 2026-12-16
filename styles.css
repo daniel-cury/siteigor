@@ -125,6 +125,20 @@ h3 { font-size: 1.9rem; font-weight: 400; }
 .hero-actions { margin-top: 2.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.8rem; }
 .hero-actions .link-underline { font-size: .92rem; }
 .hero-actions .link-underline .stars { font-size: 1.1em; }
+/* Selo de 5 estrelas ao lado do link de avaliações */
+.rating-link { display: inline-flex; align-items: center; gap: 1rem; }
+.rating-link:hover .link-underline { color: var(--sage-deep); }
+.seal {
+  width: 84px; height: 84px; flex: none;
+  filter: drop-shadow(0 10px 14px rgba(52, 82, 66, .28));
+  transition: transform .6s ease;
+}
+.rating-link:hover .seal { transform: rotate(-8deg) scale(1.04); }
+.seal-edge { fill: var(--sage-deep); }
+.seal-ring { fill: none; stroke: rgba(250, 252, 248, .55); stroke-width: .6; }
+.seal-arc { font-family: var(--sans); font-size: 6.2px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; fill: var(--card); }
+.seal-num { font-family: var(--serif); font-size: 19px; font-weight: 600; fill: var(--card); }
+.seal-stars { font-size: 7px; letter-spacing: .08em; fill: #D9B96E; }
 
 .hero-visual { position: relative; max-width: 380px; width: 100%; margin-inline: auto; }
 .blob {
@@ -243,6 +257,7 @@ blockquote {
 
 /* Para quem */
 .checks { list-style: none; margin-top: 2rem; }
+.checks + h2 { margin-top: 2rem; }
 .checks li {
   position: relative; padding: .9rem 0 .9rem 2.2rem;
   border-bottom: 1px solid var(--line); font-size: 1.1rem;
