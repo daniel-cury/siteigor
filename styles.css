@@ -124,7 +124,7 @@ h3 { font-size: 1.9rem; font-weight: 400; }
 .lead { margin-top: 1.8rem; max-width: 34rem; font-size: 1.15rem; color: var(--muted); }
 .hero-actions { margin-top: 2.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.8rem; }
 
-.hero-visual { position: relative; max-width: 420px; width: 100%; margin-inline: auto; }
+.hero-visual { position: relative; max-width: 380px; width: 100%; margin-inline: auto; }
 .blob {
   position: absolute; inset: -8% -14% -4% -10%; z-index: 0;
   background: var(--sage);
@@ -139,10 +139,12 @@ h3 { font-size: 1.9rem; font-weight: 400; }
 }
 .arch.photo-slot {
   position: relative; z-index: 1;
-  aspect-ratio: 3 / 4;
-  border-radius: 999px 999px var(--radius) var(--radius);
+  border-radius: 130px 130px var(--radius) var(--radius);
   box-shadow: var(--shadow);
 }
+/* A moldura do topo segue o formato da foto (mostra a foto inteira, sem cortar) */
+.arch.photo-slot img { display: block; height: auto; }
+.arch.photo-slot.is-empty { aspect-ratio: 3 / 4; }
 .badge-round {
   position: absolute; z-index: 2; left: -2.2rem; bottom: -2rem;
   width: 150px; height: 150px; border-radius: 50%;
@@ -375,7 +377,7 @@ blockquote {
 @media (max-width: 980px) {
   .nav { display: none; }
   .hero-grid, .two-col { grid-template-columns: 1fr; }
-  .hero-visual { max-width: 340px; margin-top: 1rem; }
+  .hero-visual { max-width: 300px; margin-top: 1rem; }
   .pillars { grid-template-columns: repeat(2, 1fr); }
   .service { grid-template-columns: 2.5rem 1fr auto; }
   .service .desc { grid-column: 2 / -1; }
