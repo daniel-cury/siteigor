@@ -10,10 +10,10 @@ Em todo este guia, troque  seudominio.com.br  pelo domínio que foi comprado.
 ONDE PARAMOS (16/12/2026)
 --------------------------------------------------------------------------
 [x] Domínio comprado no Registro.br
-[~] "Modo avançado" do DNS solicitado no Registro.br
+[x] "Modo avançado" do DNS solicitado no Registro.br
     -> leva até 2 horas para ativar
-[ ] Etapa 1 - Daniel pega o código de verificação no GitHub
-[ ] Etapa 2 - Primo cadastra os 6 registros no Registro.br
+[x] Etapa 1 - Daniel pega o código de verificação no GitHub
+[x] Etapa 2 - Primo cadastra os 6 registros no Registro.br
 [ ] Etapa 3 - Daniel informa o domínio no GitHub
 [ ] Etapa 4 - Esperar e ligar o HTTPS (cadeado)
 [ ] Avisar o Claude: ele confere o DNS e atualiza o README
