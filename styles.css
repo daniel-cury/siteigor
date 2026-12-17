@@ -251,7 +251,7 @@ blockquote {
 }
 .service:hover { background: var(--card); padding-inline: 1rem; }
 .service h3 { font-size: 2.1rem; }
-.service .meta { font-size: .74rem; text-transform: uppercase; letter-spacing: .18em; color: var(--sage); margin-top: .3rem; }
+.service .meta { font-size: .74rem; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; color: var(--sage); margin-top: .3rem; }
 .service .desc { color: var(--muted); }
 .service .price { font-family: var(--serif); font-size: 1.9rem; color: var(--sage-deep); white-space: nowrap; }
 
