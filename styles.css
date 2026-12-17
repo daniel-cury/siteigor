@@ -277,6 +277,7 @@ blockquote {
 /* Galeria */
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .gallery figure { aspect-ratio: 4 / 5; }
+.gallery img { object-position: top; } /* não corta a cabeça de quem está no alto da foto */
 .gallery .offset { margin-top: 3.5rem; }
 
 /* ---------- Avaliações ---------- */
